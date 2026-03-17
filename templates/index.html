@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>URL Shortener</title>
+<link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>URL Shortener</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="link"    placeholder="Enter your long URL here">
+    <button type="submit">Shorten URL</button>
+</form>
+{% if short_url %}
+<div class="result">
+    <p>Your shortened URL will appear here</p>
+    <a href="{{short_url}}">{{ short_url }}</a>
+</div>
+{% endif %}
+</div>
+
+</body>
+</html>
